@@ -1,0 +1,63 @@
+# Follows Loomfox releases: every hour (or on demand, or when loomfoxAI/loomfox sends a
+# `loomfox-release` repository dispatch) it reads the latest release's SHA256SUMS, rewrites the
+# cask and formula with scripts/bump.py, checks them like tests.yml does, and pushes to main.
+name: bump
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (default: the latest release)"
+        required: false
+  repository_dispatch:
+    types: [loomfox-release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: macos-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - uses: actions/checkout@v4
+      - name: Which release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ github.event.inputs.version || github.event.client_payload.version }}
+        run: |
+          version="${WANTED:-$(gh release view --repo loomfoxAI/loomfox --json tagName --jq .tagName)}"
+          echo "version=${version#v}" >> "$GITHUB_OUTPUT"
+      - name: Rewrite the cask and formula
+        id: write
+        run: |
+          python3 scripts/bump.py "${{ steps.release.outputs.version }}"
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Check them
+        if: steps.write.outputs.changed == 'true'
+        run: |
+          tap="$(brew --repository loomfoxai/tap)"
+          rm -rf "$tap" && mkdir -p "$(dirname "$tap")" && cp -R "$PWD" "$tap"
+          brew style loomfoxai/tap
+          brew audit --strict --online --formula loomfoxai/tap/loomfox-cli
+          brew audit --strict --online --cask loomfoxai/tap/loomfox
+          brew install --formula loomfoxai/tap/loomfox-cli
+          brew test loomfoxai/tap/loomfox-cli
+          brew uninstall --formula loomfox-cli
+          brew install --cask loomfoxai/tap/loomfox
+          loomfox --version | grep -F "${{ steps.release.outputs.version }}"
+          brew uninstall --cask loomfox
+      - name: Publish
+        if: steps.write.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "loomfox ${{ steps.release.outputs.version }}"
+          git push

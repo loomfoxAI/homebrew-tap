@@ -1,0 +1,46 @@
+# Checks the cask and formula on every push and pull request: style, strict online audits,
+# and a real install and test of each.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Style
+        run: brew style loomfoxai/tap
+      - name: Audit
+        run: |
+          brew audit --strict --online --formula loomfoxai/tap/loomfox-cli
+          brew audit --strict --online --cask loomfoxai/tap/loomfox
+      - name: The command
+        run: |
+          brew install --formula loomfoxai/tap/loomfox-cli
+          brew test loomfoxai/tap/loomfox-cli
+          loomfox --version
+          brew uninstall --formula loomfox-cli
+      - name: The app
+        run: |
+          brew install --cask loomfoxai/tap/loomfox
+          test -d /Applications/Loomfox.app
+          loomfox --version
+          spctl --assess --type execute --verbose=2 /Applications/Loomfox.app
+          brew uninstall --cask loomfox
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: The command
+        run: |
+          brew install --formula loomfoxai/tap/loomfox-cli
+          brew test loomfoxai/tap/loomfox-cli

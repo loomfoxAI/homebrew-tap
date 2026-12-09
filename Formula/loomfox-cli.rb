@@ -1,7 +1,6 @@
 class LoomfoxCli < Formula
   desc "Command-line tool for Loomfox: companies, workers, tasks and agents"
   homepage "https://loomfox.si/"
-  version "0.1.1"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do

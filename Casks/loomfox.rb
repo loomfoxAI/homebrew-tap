@@ -1,9 +1,9 @@
 cask "loomfox" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.1.0"
-  sha256 arm:   "f1162c4306a721c418cac713ed2ec2052a00c62bd80e40661d494defe723bd83",
-         intel: "9106dbd6bddc471e5d0bec7ef0bf699ab219d6222a77836abc717cbff82a2655"
+  version "0.1.1"
+  sha256 arm:   "bfc2c61cc56bedf1aa9a3c9bb130ffcb263058d417370ad30ca3f48ffe1a7336",
+         intel: "390ccebe13f410828ba5bb8cafa49edea1603ae96bb8d1bc54489b2dc725a5f8"
 
   url "https://github.com/loomfoxAI/loomfox/releases/download/v#{version}/Loomfox-#{version}-macos-#{arch}.zip",
       verified: "github.com/loomfoxAI/loomfox/"
@@ -16,7 +16,7 @@ cask "loomfox" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Loomfox.app"
   binary "#{appdir}/Loomfox.app/Contents/Resources/bin/loomfox"

@@ -37,7 +37,7 @@ CASK = '''cask "loomfox" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Loomfox.app"
   binary "#{{appdir}}/Loomfox.app/Contents/Resources/bin/loomfox"
@@ -60,11 +60,13 @@ FORMULA = '''class LoomfoxCli < Formula
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
-    url "https://github.com/{repo}"
+    url :stable
     strategy :github_latest
   end
 
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
       url "https://github.com/{repo}/releases/download/v{version}/{file_arm64}"
       sha256 "{sha_arm64}"
@@ -74,11 +76,9 @@ FORMULA = '''class LoomfoxCli < Formula
       sha256 "{sha_x86_64}"
     end
   end
-
-  depends_on macos: :ventura
-
+{linux}
   def install
-    bin.install "{path}"
+    bin.install OS.mac? ? "{path}" : "loomfox"
   end
 
   test do
@@ -123,12 +123,25 @@ def main():
     else:
         # No command-only tarballs in this release: take the command out of the app zip.
         files, path = zips, "Contents/Resources/bin/loomfox"
+    # Linux: the release's tarball holds the command next to the app.
+    linux_name = f"Loomfox-{version}-linux-x86_64.tar.gz"
+    linux = ""
+    if linux_name in sums:
+        linux = f'''
+  on_linux do
+    on_intel do
+      url "https://github.com/{REPO}/releases/download/v{version}/{linux_name}"
+      sha256 "{sums[linux_name]}"
+    end
+  end
+'''
 
     cask = CASK.format(version=version, repo=REPO, **{f"zip_{a}": sums[zips[a]] for a in ARCHS})
     formula = FORMULA.format(
         version=version,
         repo=REPO,
         path=path,
+        linux=linux,
         **{f"file_{a}": files[a] for a in ARCHS},
         **{f"sha_{a}": sums[files[a]] for a in ARCHS},
     )

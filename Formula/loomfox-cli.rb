@@ -1,29 +1,36 @@
 class LoomfoxCli < Formula
   desc "Command-line tool for Loomfox: companies, workers, tasks and agents"
   homepage "https://loomfox.si/"
-  version "0.1.0"
+  version "0.1.1"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
-    url "https://github.com/loomfoxAI/loomfox"
+    url :stable
     strategy :github_latest
   end
 
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
-      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.0/Loomfox-0.1.0-macos-arm64.zip"
-      sha256 "f1162c4306a721c418cac713ed2ec2052a00c62bd80e40661d494defe723bd83"
+      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.1/Loomfox-0.1.1-macos-arm64.zip"
+      sha256 "bfc2c61cc56bedf1aa9a3c9bb130ffcb263058d417370ad30ca3f48ffe1a7336"
     end
     on_intel do
-      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.0/Loomfox-0.1.0-macos-x86_64.zip"
-      sha256 "9106dbd6bddc471e5d0bec7ef0bf699ab219d6222a77836abc717cbff82a2655"
+      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.1/Loomfox-0.1.1-macos-x86_64.zip"
+      sha256 "390ccebe13f410828ba5bb8cafa49edea1603ae96bb8d1bc54489b2dc725a5f8"
     end
   end
 
-  depends_on macos: :ventura
+  on_linux do
+    on_intel do
+      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.1/Loomfox-0.1.1-linux-x86_64.tar.gz"
+      sha256 "4826fa4042acafde61ace8a1dd9d8e9121aef4ffe496370ef5863a667d653b8b"
+    end
+  end
 
   def install
-    bin.install "Contents/Resources/bin/loomfox"
+    bin.install OS.mac? ? "Contents/Resources/bin/loomfox" : "loomfox"
   end
 
   test do

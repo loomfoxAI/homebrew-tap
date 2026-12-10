@@ -1,5 +1,5 @@
 class LoomfoxCli < Formula
-  desc "Command-line tool for Loomfox: companies, workers, tasks and agents"
+  desc "Command-line tool for Loomfox: companies, bots, tasks and agents"
   homepage "https://loomfox.si/"
   license any_of: ["MIT", "Apache-2.0"]
 

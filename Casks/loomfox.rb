@@ -8,7 +8,7 @@ cask "loomfox" do
   url "https://github.com/loomfoxAI/loomfox/releases/download/v#{version}/Loomfox-#{version}-macos-#{arch}.zip",
       verified: "github.com/loomfoxAI/loomfox/"
   name "Loomfox"
-  desc "Run teams of AI coding agents from one desktop app"
+  desc "Run teams of AI bots on Claude Code, Codex and other coding agents"
   homepage "https://loomfox.si/"
 
   livecheck do

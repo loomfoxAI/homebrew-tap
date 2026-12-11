@@ -77,7 +77,7 @@ FORMULA = '''class LoomfoxCli < Formula
   end
 {linux}
   def install
-    bin.install OS.mac? ? "{path}" : "loomfox"
+    bin.install {install}
   end
 
   test do
@@ -139,7 +139,9 @@ def main():
     formula = FORMULA.format(
         version=version,
         repo=REPO,
-        path=path,
+        # The command-only tarballs hold loomfox at the top, as the Linux one does once Homebrew
+        # strips its folder, so one name serves both; the app zip keeps it inside the bundle.
+        install='"loomfox"' if path == "loomfox" else f'OS.mac? ? "{path}" : "loomfox"',
         linux=linux,
         **{f"file_{a}": files[a] for a in ARCHS},
         **{f"sha_{a}": sums[files[a]] for a in ARCHS},

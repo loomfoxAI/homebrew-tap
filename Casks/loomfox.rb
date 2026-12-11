@@ -1,9 +1,9 @@
 cask "loomfox" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.1.2"
-  sha256 arm:   "61f3efab044fc76a80c636458e86a6c96910b6b900779f06d379ea3fc84972e4",
-         intel: "fce5f78057ee4f3b2de95b464a5bbd4f296c65f1f02447dbfc2d637d9f51b290"
+  version "0.1.3"
+  sha256 arm:   "f9e240d85f4fc4ede72a3a51f525ca14e7d92750443b223c024b20c12c556860",
+         intel: "062257859296fcf46bbea86556d43ef0632fb0b6c8ed99873e32f2daa2545e54"
 
   url "https://github.com/loomfoxAI/loomfox/releases/download/v#{version}/Loomfox-#{version}-macos-#{arch}.zip",
       verified: "github.com/loomfoxAI/loomfox/"

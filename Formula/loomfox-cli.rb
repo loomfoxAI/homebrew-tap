@@ -12,19 +12,19 @@ class LoomfoxCli < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.4/loomfox-cli-0.1.4-macos-arm64.tar.gz"
-      sha256 "adb5f43077f6a9fdc871ee0cd6d5e5fe530446f7072ab172a16a7301f57f41d7"
+      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.5/loomfox-cli-0.1.5-macos-arm64.tar.gz"
+      sha256 "d62adcf8c8e074b829bedd8bf1be4650aa87f32a1480172fd11cfa242fdca7b4"
     end
     on_intel do
-      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.4/loomfox-cli-0.1.4-macos-x86_64.tar.gz"
-      sha256 "4fc0cb9905ec07c8a58322cbde233df5d5fb1e6006c277a3dda03d328399d507"
+      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.5/loomfox-cli-0.1.5-macos-x86_64.tar.gz"
+      sha256 "64208d2944d119705e76be7c5326df7444e8a6e6f6d3066071265f35a13ed357"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.4/Loomfox-0.1.4-linux-x86_64.tar.gz"
-      sha256 "01e9e205fa3b384ba088632da38a6339b688b2274a855f02bac882f329a54ece"
+      url "https://github.com/loomfoxAI/loomfox/releases/download/v0.1.5/Loomfox-0.1.5-linux-x86_64.tar.gz"
+      sha256 "c3d5dbbd2653ffbc83a079aff9855bb1c2b89556e85134b9965abf96c02873fb"
     end
   end
 
